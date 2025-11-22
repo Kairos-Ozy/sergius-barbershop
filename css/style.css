@@ -1,0 +1,800 @@
+/* ========== RESET Y CONFIGURACIÓN GLOBAL ========== */
+
+/* Reset: Elimina márgenes y padding predeterminados del navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" style="filter: drop-shadow(0 0 8px rgba(157,78,221,0.8)) drop-shadow(0 0 16px rgba(157,78,221,0.5));"><path fill="white" d="M0,0 L0,20 L6,15 L10,25 L13,24 L9,14 L16,14 Z"/></svg>') 0 0, auto;
+}
+
+/* Variables CSS: Guardamos los colores y fuentes aquí para usarlos fácilmente */
+:root {
+    /* Colores */
+    --color-primary: #9D4EDD;
+    /* Morado neón del logo */
+    --color-secondary: #D4AF37;
+    /* Dorado elegante */
+    --color-bg-dark: #1A1A1A;
+    /* Negro suave */
+    --color-bg-medium: #2B2B2B;
+    /* Gris oscuro */
+    --color-text-light: #FFFFFF;
+    /* Blanco */
+    --color-text-gray: #B8B8B8;
+    /* Gris claro */
+
+    /* Fuentes */
+    --font-elegant: 'Cinzel Decorative', serif;
+    --font-modern: 'Montserrat', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+/* Estilos para el body */
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    line-height: 1.6;
+}
+
+/* ========== HEADER (Cabecera de navegación) ========== */
+
+.header {
+    position: fixed;
+    /* Se queda fijo arriba al hacer scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(26, 26, 26, 0.95);
+    /* Fondo oscuro semi-transparente */
+    backdrop-filter: blur(10px);
+    /* Efecto de desenfoque elegante */
+    box-shadow: 0 2px 20px rgba(157, 78, 221, 0.1);
+    /* Sombra morada sutil */
+    z-index: 1000;
+    /* Siempre arriba de todo */
+    padding: 1rem 0;
+}
+
+/* Contenedor que centra y limita el ancho */
+.container {
+    max-width: 1200px;
+    /* Ancho máximo */
+    margin: 0 auto;
+    /* Centrado horizontal */
+    padding: 1.5rem 2rem;
+    display: flex;
+    /* Layout flexible */
+    flex-direction: column;
+    /* Cambiamos a columna (vertical) */
+    align-items: center;
+    /* Todo centrado horizontalmente */
+    gap: 1rem;
+    /* Espacio entre logo y menú */
+}
+
+/* ========== LOGO ========== */
+
+.logo img {
+    height: 100px;
+    /* Tamaño del logo */
+    width: auto;
+    transition: transform 0.3s ease;
+    /* Animación suave */
+}
+
+.logo img:hover {
+    transform: scale(1.05);
+    /* Crece un poquito al pasar el mouse */
+}
+
+/* ========== MENÚ DE NAVEGACIÓN ========== */
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-list li a {
+    color: var(--color-text-light);
+    text-decoration: none;
+    font-family: var(--font-modern);
+    font-weight: 500;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-list li a:hover {
+    color: var(--color-primary);
+    /* Efecto neón: múltiples capas de sombra para crear brillo */
+    text-shadow:
+        0 0 10px rgba(157, 78, 221, 0.8),
+        /* Brillo cercano */
+        0 0 20px rgba(157, 78, 221, 0.6),
+        /* Brillo medio */
+        0 0 30px rgba(157, 78, 221, 0.4),
+        /* Brillo lejano */
+        0 0 40px rgba(157, 78, 221, 0.2);
+    /* Resplandor suave */
+}
+
+.nav-list li a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: width 0.3s ease;
+}
+
+.nav-list li a:hover::after {
+    width: 100%;
+}
+
+/* ========== BOTÓN MENÚ MÓVIL ========== */
+
+.menu-toggle {
+    display: none;
+    /* Por defecto oculto (solo se ve en móviles) */
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.menu-toggle span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-text-light);
+    transition: all 0.3s ease;
+}
+
+/* Responsive: En pantallas menores a 768px (tablets y móviles) */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+        /* Muestra el botón hamburguesa */
+    }
+
+    .nav {
+        display: none;
+        /* Oculta el menú (lo haremos aparecer con JavaScript) */
+    }
+}
+
+/* ========== HERO (Sección principal) ========== */
+
+.hero {
+    position: relative;
+    /* Para posicionar el overlay */
+    min-height: 60vh;
+    /* Ocupa toda la altura de la pantalla */
+    margin-top: 160px;
+    /* Espacio para el header fijo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('../images/hero.webp');
+    /* Imagen de fondo */
+    background-size: cover;
+    /* Cubre todo el espacio */
+    background-position: center;
+    /* Centrada */
+    background-attachment: fixed;
+    /* Efecto parallax (fondo fijo) */
+}
+
+/* Capa oscura sobre la imagen para mejor legibilidad */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Capa oscura para que el texto sea legible */
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* Contenido del hero (texto y botón) */
+.hero-content {
+    position: relative;
+    /* Para estar encima del overlay */
+    z-index: 2;
+    text-align: center;
+    padding: 4rem 2rem 0rem 2rem;
+}
+
+/* Título principal */
+.hero-title {
+    font-family: var(--font-elegant);
+    /* Playfair Display */
+    font-size: 4rem;
+    /* Grande e impactante */
+    font-weight: 700;
+    color: var(--color-text-light);
+    margin-bottom: 1rem;
+    text-shadow:
+        0 0 20px rgba(157, 78, 221, 0.5),
+        /* Brillo morado */
+        0 4px 10px rgba(0, 0, 0, 0.8);
+    /* Sombra para legibilidad */
+}
+
+/* Subtítulo */
+.hero-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: #E0E0E0;
+    margin-bottom: 2.5rem;
+    letter-spacing: 2px;
+}
+
+/* Botón principal */
+.btn-primary {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background-color: transparent;
+    color: var(--color-text-light);
+    border: 2px solid var(--color-primary);
+    /* Borde morado */
+    border-radius: 50px;
+    /* Bordes redondeados */
+    text-decoration: none;
+    font-family: var(--font-modern);
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 20px rgba(157, 78, 221, 0.3);
+    /* Brillo morado */
+}
+
+/* Hover del botón */
+.btn-primary:hover {
+    background-color: var(--color-primary);
+    box-shadow: 0 0 30px rgba(157, 78, 221, 0.8);
+    /* Brillo más fuerte */
+    transform: translateY(-3px);
+    /* Se eleva un poco */
+}
+
+/* ========== SERVICIOS ========== */
+
+.services {
+    padding: 3rem 2rem;
+    /* Espaciado arriba/abajo y laterales */
+    background-color: var(--color-bg-dark);
+    /* Fondo oscuro */
+}
+
+/* Título de la sección */
+.section-title {
+    font-family: var(--font-elegant);
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-text-light);
+    text-align: center;
+    margin-bottom: 0rem;
+    text-shadow:
+        0 0 10px rgba(157, 78, 221, 1),
+        0 0 20px rgba(157, 78, 221, 0.9),
+        0 0 40px rgba(157, 78, 221, 0.7),
+        0 0 60px rgba(157, 78, 221, 0.5),
+        0 0 80px rgba(157, 78, 221, 0.3);
+    animation: neon-flicker 3s infinite alternate;
+    /* Animación de parpadeo */
+}
+
+/* Subtítulo de la sección */
+.section-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    color: var(--color-text-gray);
+    text-align: center;
+    margin-top: 0rem;
+    margin-bottom: 3rem;
+    /* Espacio antes de las tarjetas */
+}
+
+/* Grid de servicios (3 columnas) */
+.services-grid {
+    display: grid;
+    /* Usa CSS Grid */
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 columnas iguales */
+    gap: 2rem;
+    /* Espacio entre tarjetas */
+    max-width: 1200px;
+    /* Ancho máximo */
+    margin: 0 auto;
+    /* Centrado */
+}
+
+/* Animación de neón parpadeante */
+@keyframes neon-flicker {
+
+    0%,
+    19%,
+    21%,
+    23%,
+    25%,
+    54%,
+    56%,
+    100% {
+        text-shadow:
+            0 0 10px rgba(157, 78, 221, 1),
+            0 0 20px rgba(157, 78, 221, 0.9),
+            0 0 40px rgba(157, 78, 221, 0.7),
+            0 0 60px rgba(157, 78, 221, 0.5),
+            0 0 80px rgba(157, 78, 221, 0.3);
+    }
+
+    20%,
+    24%,
+    55% {
+        text-shadow:
+            0 0 5px rgba(157, 78, 221, 0.6),
+            0 0 15px rgba(157, 78, 221, 0.4),
+            0 0 30px rgba(157, 78, 221, 0.2);
+    }
+}
+
+/* Tarjeta de servicio */
+.service-card {
+    background-color: var(--color-bg-medium);
+    padding: 1.5rem 2rem;
+    border-radius: 15px;
+    text-align: center;
+    border: 2px solid rgba(157, 78, 221, 0.3);
+    /* Borde morado sutil siempre visible */
+    box-shadow: 0 0 10px rgba(157, 78, 221, 0.15);
+    /* Brillo suave permanente */
+    transition: all 0.3s ease;
+}
+
+/* Hover en la tarjeta */
+.service-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-10px);
+    box-shadow:
+        0 0 20px rgba(157, 78, 221, 0.6),
+        0 0 40px rgba(157, 78, 221, 0.4),
+        0 10px 40px rgba(157, 78, 221, 0.3);
+}
+
+/* Icono del servicio */
+.service-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.service-icon .material-symbols-outlined {
+    font-size: 4rem;
+    color: var(--color-primary);
+    text-shadow:
+        0 0 10px rgba(157, 78, 221, 0.8),
+        0 0 20px rgba(157, 78, 221, 0.6),
+        0 0 30px rgba(157, 78, 221, 0.4);
+    font-variation-settings:
+        'FILL' 0,
+        'wght' 300,
+        'GRAD' 0,
+        'opsz' 48;
+}
+
+/* Título del servicio */
+.service-title {
+    font-family: var(--font-modern);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+    margin-bottom: 1rem;
+}
+
+/* Descripción del servicio */
+.service-description {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-text-gray);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+/* Precio del servicio */
+.service-price {
+    font-family: var(--font-modern);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-shadow: 0 0 10px rgba(157, 78, 221, 0.5);
+}
+
+/* ========== SOBRE NOSOTROS ========== */
+
+.about {
+    padding: 5rem 2rem;
+    background-color: var(--color-bg-medium);
+}
+
+.about-content {
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Imagen y texto con el mismo peso */
+.about-image,
+.about-text {
+    flex: 1 1 45%;
+    /* Ambos ocupan 45% del espacio */
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Elimina espacio extra debajo */
+    border-radius: 15px;
+    border: 2px solid rgba(157, 78, 221, 0.3);
+    box-shadow: 0 0 20px rgba(157, 78, 221, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.about-image img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(157, 78, 221, 0.4);
+}
+
+.about-text h3 {
+    font-family: var(--font-elegant);
+    font-size: 2rem;
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+}
+
+.about-text p {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--color-text-gray);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.about-features {
+    list-style: none;
+    margin-top: 2rem;
+}
+
+.about-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    margin-bottom: 1rem;
+}
+
+.about-features .material-symbols-outlined {
+    color: var(--color-primary);
+    font-size: 1.5rem;
+}
+
+/* ========== GALERÍA ========== */
+
+.gallery {
+    padding: 1rem 2rem;
+    background-color: var(--color-bg-dark);
+    /* Fondo oscuro */
+}
+
+/* Grid de la galería */
+.gallery-grid {
+    display: grid;
+    /* Activa CSS Grid */
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 columnas iguales */
+    gap: 1.5rem;
+    /* Espacio entre fotos */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Item individual de galería */
+.gallery-item {
+    position: relative;
+    /* Para el efecto hover */
+    overflow: hidden;
+    /* Esconde lo que sale del contenedor */
+    border-radius: 15px;
+    /* Bordes redondeados */
+    border: 2px solid rgba(157, 78, 221, 0.2);
+    /* Borde morado sutil */
+    cursor: pointer;
+    /* Manita al pasar el mouse */
+    transition: all 0.3s ease;
+    /* Transición suave */
+}
+
+/* Imagen dentro del item */
+.gallery-item img {
+    width: 100%;
+    /* Ocupa todo el ancho */
+    height: 300px;
+    /* Altura fija para que todas sean iguales */
+    object-fit: cover;
+    /* Recorta y centra la imagen */
+    display: block;
+    /* Elimina espacio extra */
+    transition: transform 0.3s ease;
+    /* Transición suave para el zoom */
+}
+
+/* Hover en el item: borde brillante y se eleva */
+.gallery-item:hover {
+    border-color: var(--color-primary);
+    /* Borde morado brillante */
+    transform: scale(1.05);
+    /* Crece 5% */
+    z-index: 10;
+    /* Se pone encima de las demás */
+    box-shadow:
+        0 0 20px rgba(157, 78, 221, 0.6),
+        /* Brillo neón cerca */
+        0 0 40px rgba(157, 78, 221, 0.4),
+        /* Brillo medio */
+        0 10px 40px rgba(0, 0, 0, 0.5);
+    /* Sombra negra abajo */
+}
+
+/* Hover en la imagen: zoom adicional */
+.gallery-item:hover img {
+    transform: scale(1.1);
+    /* La imagen crece 10% */
+}
+
+/* EFECTO MÁGICO: Las demás fotos se oscurecen */
+.gallery-grid:hover .gallery-item:not(:hover) {
+    filter: brightness(0.4);
+    /* Se oscurecen al 40% */
+    opacity: 0.6;
+    /* Semi-transparentes */
+}
+
+/* ========== CONTACTO ========== */
+
+.contact {
+    padding: 1rem 2rem;
+    background-color: var(--color-bg-medium);
+}
+
+/* Contenedor de los dos recuadros */
+.contact-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Recuadro (caja negra) */
+.contact-box {
+    background-color: var(--color-bg-dark);
+    padding: 2.5rem;
+    border-radius: 15px;
+    border: 2px solid rgba(157, 78, 221, 0.3);
+    box-shadow: 0 0 20px rgba(157, 78, 221, 0.15);
+}
+
+/* Item individual dentro del recuadro de info */
+.contact-item {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+}
+
+.contact-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Icono del item */
+.contact-item .material-symbols-outlined {
+    font-size: 2rem;
+    color: var(--color-primary);
+    text-shadow: 0 0 10px rgba(157, 78, 221, 0.6);
+}
+
+/* Texto del item */
+.contact-item h3 {
+    font-family: var(--font-modern);
+    font-size: 1.1rem;
+    color: var(--color-text-light);
+    margin-bottom: 0.5rem;
+}
+
+.contact-item p {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-text-gray);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Título del formulario */
+.form-title {
+    font-family: var(--font-modern);
+    font-size: 1.5rem;
+    color: var(--color-text-light);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+/* Formulario */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Inputs y textarea */
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.85rem;
+    background-color: var(--color-bg-dark);
+    border: 1px solid rgba(157, 78, 221, 0.3);
+    border-radius: 6px;
+    color: var(--color-text-light);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+/* Placeholder de los inputs */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: var(--color-text-gray);
+}
+
+/* Focus en los inputs */
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 12px rgba(157, 78, 221, 0.4);
+}
+
+/* Textarea con altura específica */
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* Botón del formulario */
+.contact-form .btn-primary {
+    margin-top: 0.5rem;
+    padding: 0.85rem 2rem;
+    font-size: 1rem;
+}
+
+/* ========== FOOTER ========== */
+
+.footer {
+    background-color: var(--color-bg-dark);
+    padding: 3rem 2rem 1.5rem;
+    border-top: 2px solid rgba(157, 78, 221, 0.3);
+}
+
+/* Contenido del footer (3 columnas) */
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(157, 78, 221, 0.2);
+}
+
+/* Columna individual */
+.footer-column {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Logo del footer */
+.footer-logo {
+    width: 100px;
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+/* Texto de descripción */
+.footer-column p {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--color-text-gray);
+    line-height: 1.6;
+}
+
+/* Título de la columna */
+.footer-column h3 {
+    font-family: var(--font-modern);
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+    margin-bottom: 1rem;
+}
+
+/* Lista de enlaces */
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.8rem;
+}
+
+.footer-column ul li a {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-text-gray);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+    color: var(--color-primary);
+}
+
+/* Redes sociales */
+.social-links {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background-color: var(--color-bg-medium);
+    border: 2px solid rgba(157, 78, 221, 0.3);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    border-color: var(--color-primary);
+    background-color: rgba(157, 78, 221, 0.1);
+    box-shadow: 0 0 15px rgba(157, 78, 221, 0.4);
+}
+
+.social-links .material-symbols-outlined {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+}
+
+/* Copyright */
+.footer-bottom {
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--color-text-gray);
+}
